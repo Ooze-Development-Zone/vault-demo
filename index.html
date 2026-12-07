@@ -58,46 +58,61 @@
         #boot .tips span:first-child { opacity: 1; }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-C9XQcQwj.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CQ0jf6Ch.css">
+    <script type="module" crossorigin src="./assets/index-cidQtFAv.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D4xi-qM9.css">
   </head>
   <body>
 <!-- device switcher: GitHub Pages builds only (scripts/pages-nav.mjs) -->
 <style>
-  #odn { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 1000;
+  /* #odn itself is not transformed, so the fixed panel below is placed against the viewport */
+  #odn { --odn-top: max(12px, env(safe-area-inset-top)); position: fixed; top: var(--odn-top); left: 0; right: 0;
+    margin-inline: auto; width: max-content; max-width: calc(100vw - 32px); z-index: 1000;
     font: 14px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1c1c1f; }
   #odn summary { list-style: none; display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none;
+    -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
     padding: 8px 12px 8px 14px; border-radius: 999px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px); box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 14px rgba(0,0,0,.08); white-space: nowrap; }
   #odn summary::-webkit-details-marker { display: none; }
   #odn summary:focus-visible { outline: 2px solid #1c1c1f; outline-offset: 2px; }
   #odn .odn-label { color: #75757d; font-size: 12px; }
-  #odn .odn-name { font-weight: 600; }
-  #odn .odn-chev { width: 10px; height: 10px; transition: transform .15s; }
+  #odn .odn-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+  #odn .odn-chev { width: 10px; height: 10px; flex: none; transition: transform .15s; }
   #odn[open] .odn-chev { transform: rotate(180deg); }
-  #odn ul { list-style: none; margin: 8px 0 0; padding: 6px; min-width: 230px; position: absolute; left: 50%; transform: translateX(-50%);
-    background: #fff; border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.14); }
-  #odn .odn-item { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 9px 12px; border-radius: 10px;
-    color: inherit; text-decoration: none; }
+  /* dims the demo while the menu is open; tapping it closes the menu */
+  #odn[open]::before { content: ""; position: fixed; inset: 0; z-index: -1; background: rgba(20,20,24,.22); }
+  /* the panel: always fits the screen and scrolls inside itself */
+  #odn ul { list-style: none; margin: 0; padding: 6px; position: fixed; top: calc(var(--odn-top) + 46px);
+    left: 16px; right: 16px; margin-inline: auto; width: auto; max-width: 560px;
+    max-height: calc(100vh - var(--odn-top) - 62px - env(safe-area-inset-bottom));
+    max-height: calc(100dvh - var(--odn-top) - 62px - env(safe-area-inset-bottom));
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+    display: grid; grid-template-columns: 1fr; gap: 2px; align-content: start;
+    background: #fff; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,.18); }
+  @media (min-width: 600px) { #odn ul { grid-template-columns: 1fr 1fr; } }
+  #odn li { display: contents; }
+  #odn .odn-item { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-content: center; min-height: 48px;
+    box-sizing: border-box; padding: 8px 12px; border-radius: 10px; color: inherit; text-decoration: none;
+    -webkit-tap-highlight-color: transparent; }
   #odn .odn-item b { font-weight: 600; }
   #odn .odn-item small { grid-column: 1; color: #75757d; font-size: 12px; margin-top: 2px; }
   #odn .odn-item i { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-style: normal; color: #1c1c1f; }
-  #odn a.odn-item:hover, #odn a.odn-item:focus-visible { background: #f1f1f3; outline: none; }
+  #odn a.odn-item:hover, #odn a.odn-item:focus-visible, #odn a.odn-item:active { background: #f1f1f3; outline: none; }
   #odn [aria-current] { background: #f6f6f8; }
   @media (prefers-reduced-motion: reduce) { #odn .odn-chev { transition: none; } }
   /* the demos' own top-centre cards (caption, game HUD, status line) sit below the switcher */
-  .pd-caption, .wg-top, .hp-top, .twist-top, .twist-status, .quad-top, .quad-status { margin-top: 48px; }
+  .pd-caption, .wg-top, .hp-top, .twist-top, .twist-status, .quad-top, .quad-status, .sd-top, .sd-hint, .sd-news { margin-top: 48px; }
 </style>
 <details id="odn">
   <summary aria-label="Switch device, now showing Vault">
     <span class="odn-label">Ooze demos</span><span class="odn-name">Vault</span>
     <svg class="odn-chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </summary>
-  <ul><li><a class="odn-item" href="../belly-demo/"><b>Belly</b><small>Character vape</small></a></li><li><a class="odn-item" href="../peel-demo/"><b>Peel</b><small>Banana battery</small></a></li><li><a class="odn-item" href="../hover-demo/"><b>Hover</b><small>Electric nectar collector</small></a></li><li><a class="odn-item" href="../hinge-demo/"><b>Hinge</b><small>Flip 510 battery</small></a></li><li><a class="odn-item" href="../slim-twist-demo/"><b>Twist Slim Pen</b><small>510 battery</small></a></li><li><a class="odn-item" href="../quad-demo/"><b>Quad</b><small>Square 510 battery</small></a></li><li><a class="odn-item" href="../mojo-demo/"><b>Mojo</b><small>Silicone water pipe</small></a></li><li><a class="odn-item" href="../blaster-demo/"><b>Blaster</b><small>Silicone 4-in-1</small></a></li><li><a class="odn-item" href="../hyborg-demo/"><b>Hyborg</b><small>Silicone 4-in-1</small></a></li><li><a class="odn-item" href="../geode-demo/"><b>Geode</b><small>Silicone stash jar</small></a></li><li><a class="odn-item" href="../twist-slim-pen-2-demo/"><b>Twist Slim Pen 2.0</b><small>510 battery</small></a></li><li><a class="odn-item" href="../twist-series-demo/"><b>Twist Series</b><small>510 battery, 3 sizes</small></a></li><li><span class="odn-item" aria-current="page"><b>Vault</b><small>Battery with storage chamber</small><i aria-hidden="true">✓</i></span></li><li><a class="odn-item" href="../fusion-demo/"><b>Fusion</b><small>Extract vaporizer</small></a></li><li><a class="odn-item" href="../slim-twist-pro-demo/"><b>Slim Twist Pro</b><small>Wax pen kit</small></a></li><li><a class="odn-item" href="../digit-demo/"><b>Digit</b><small>510 battery with screen</small></a></li></ul>
+  <ul><li><a class="odn-item" href="../belly-demo/"><b>Belly</b><small>Character vape</small></a></li><li><a class="odn-item" href="../peel-demo/"><b>Peel</b><small>Banana battery</small></a></li><li><a class="odn-item" href="../hover-demo/"><b>Hover</b><small>Electric nectar collector</small></a></li><li><a class="odn-item" href="../hinge-demo/"><b>Hinge</b><small>Flip 510 battery</small></a></li><li><a class="odn-item" href="../slim-twist-demo/"><b>Twist Slim Pen</b><small>510 battery</small></a></li><li><a class="odn-item" href="../quad-demo/"><b>Quad</b><small>Square 510 battery</small></a></li><li><a class="odn-item" href="../mojo-demo/"><b>Mojo</b><small>Silicone water pipe</small></a></li><li><a class="odn-item" href="../blaster-demo/"><b>Blaster</b><small>Silicone 4-in-1</small></a></li><li><a class="odn-item" href="../hyborg-demo/"><b>Hyborg</b><small>Silicone 4-in-1</small></a></li><li><a class="odn-item" href="../geode-demo/"><b>Geode</b><small>Silicone stash jar</small></a></li><li><a class="odn-item" href="../twist-slim-pen-2-demo/"><b>Twist Slim Pen 2.0</b><small>510 battery</small></a></li><li><a class="odn-item" href="../twist-series-demo/"><b>Twist Series</b><small>510 battery, 3 sizes</small></a></li><li><span class="odn-item" aria-current="page"><b>Vault</b><small>Battery with storage chamber</small><i aria-hidden="true">✓</i></span></li><li><a class="odn-item" href="../fusion-demo/"><b>Fusion</b><small>Extract vaporizer</small></a></li><li><a class="odn-item" href="../slim-twist-pro-demo/"><b>Slim Twist Pro</b><small>Wax pen kit</small></a></li><li><a class="odn-item" href="../digit-demo/"><b>Digit</b><small>510 battery with screen</small></a></li><li><a class="odn-item" href="../scoop-drop-demo/"><b>Scoop &amp; Drop</b><small>Hot Spoon &amp; Hot Knife game</small></a></li></ul>
 </details>
 <script>
   (() => { const d = document.getElementById('odn')
-    document.addEventListener('pointerdown', (e) => { if (d.open && !d.contains(e.target)) d.open = false })
+    // a tap outside the menu, or on the dimmed backdrop (#odn's ::before, so the target is #odn itself), closes it
+    document.addEventListener('pointerdown', (e) => { if (d.open && (e.target === d || !d.contains(e.target))) d.open = false })
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus() } })
     // keep demo keyboard shortcuts (Space = device button) from firing while the menu has focus
     d.addEventListener('keydown', (e) => e.stopPropagation())
@@ -105,7 +120,11 @@
     // background, so the one picked opens from the browser cache almost at once.
     let warmed = false
     d.addEventListener('toggle', () => {
-      if (!d.open || warmed) return
+      if (!d.open) return
+      // the list scrolls; start with the current demo in view
+      const ul = d.querySelector('ul'), cur = d.querySelector('[aria-current]')
+      if (cur) ul.scrollTop = cur.offsetTop - ul.clientHeight / 2 + cur.offsetHeight / 2
+      if (warmed) return
       warmed = true
       const get = (u) => fetch(u, { priority: 'low' }).catch(() => {})
       d.querySelectorAll('a.odn-item').forEach((a) => {
